@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 38회 골프 소식지</title><link rel="artifact-thumbnail" href="thumb.jpg">
+<meta property="og:title" content="제주제일고 38회 골프모임 · 2026 연간소식지">
+<meta property="og:description" content="3월 개막전부터 11월 송년 라운딩까지, 아홉 번의 라운딩을 영상과 기록으로 돌아봅니다.">
+<meta property="og:image" content="thumb.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: 38회 골프모임이 동문에게 보내는 연말 소식지, 따뜻하고 단정하게 (一脈 소식지와 같은 짜임)
+   IDEA 교표의 남색과 금색을 두른 골프모임 회보 한 부, 필드의 초록을 한 줄 더함
+   PICTURE 정기대회 단체사진 전면 + 3~11월 라운딩 달력 띠
+   COLOUR 흰 바탕, 남색 #0b1c3a 지배, 필드 초록 #1f7a4d 강조, 금색 #c9a24a는 선과 숫자
+   TYPE Nanum Myeongjo 800 제목 + Noto Sans KR 본문 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1120);--ink:light-dark(#141a26,#e9eef8);--soft:light-dark(#5a6475,#a7b2c6);--line:light-dark(#dfe4ee,#222c42);--card:light-dark(#f4f6f8,#121a2d);--navy:light-dark(#0b1c3a,#7fa2e6);--deep:light-dark(#0b1c3a,#0c1730);--green:light-dark(#1f7a4d,#5fcf93);--gold:#c9a24a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{font-family:"Nanum Myeongjo",serif;font-weight:800;line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.mast{background:var(--deep);color:#fff;border-bottom:4px solid var(--gold)}
+.mast .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;padding-top:12px;padding-bottom:10px}
+.mast .nm{display:flex;align-items:center;gap:12px}
+.mast img{width:36px}
+.mast b{font-family:"Nanum Myeongjo",serif;font-size:24px;letter-spacing:-.01em}
+.mast span{font-size:14px;opacity:.85}
+.hero{position:relative;background:#0d1a33;color:#fff}
+.hero img{width:100%;height:min(72vh,620px);object-fit:cover;object-position:center 55%}
+.hero .cap{position:absolute;left:0;right:0;bottom:0;padding:120px 0 30px;background:linear-gradient(transparent,rgba(6,14,32,.9))}
+.hero h1{font-size:clamp(32px,5vw,54px);max-width:16em}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{margin:12px 0 0;max-width:40em;font-size:17px;opacity:.92}
+.hero .vids{margin-top:18px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font-size:15px;padding:8px 14px;border-radius:999px;color:var(--soft)}
+nav a:hover,nav a:focus-visible{background:var(--card);color:var(--ink);outline:none}
+.band{padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(36px,5vw,64px)}
+.lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.lead h2{font-size:clamp(28px,3.4vw,40px)}
+.lead p{margin:14px 0 0}
+.sign{margin-top:18px;color:var(--soft);font-size:15px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
+.nums div{background:var(--bg);padding:18px 20px}
+.nums b{display:block;font:800 clamp(34px,4vw,46px)/1 "Nanum Myeongjo",serif;color:var(--navy)}
+.nums span{font-size:15px;color:var(--soft)}
+.cal{background:var(--deep);color:#fff}
+.cal h2{font-size:clamp(26px,3vw,34px)}
+.cal .sub{margin:6px 0 22px;opacity:.85}
+.months{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+.mo{background:rgba(255,255,255,.07);border:0;border-top:3px solid var(--gold);padding:10px 8px 12px;min-height:150px;display:flex;flex-direction:column;gap:4px;color:#fff;text-align:left;font:inherit;cursor:pointer}
+.mo:hover,.mo:focus-visible{background:rgba(255,255,255,.14);outline:none}
+.mo h4{margin:0;font:700 17px/1.1 "Noto Sans KR",sans-serif;color:var(--gold)}
+.mo .d{font-size:13px;opacity:.75}
+.mo .p{font-size:14.5px;font-weight:700;line-height:1.3;margin-top:4px}
+.mo small{margin-top:auto;font-size:13px;opacity:.8}
+.mo.sp{background:rgba(201,162,74,.2)}
+.sec-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:26px}
+.sec-h h2{font-size:clamp(28px,3.4vw,40px)}
+.sec-h p{margin:0;color:var(--soft);max-width:34em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:var(--card);display:flex;flex-direction:column;scroll-margin-top:72px}
+.card .ph{aspect-ratio:16/10;background:var(--line);overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.date{font-size:14px;font-weight:700;color:var(--green);white-space:nowrap}
+.card h3{font-size:21px}
+.card p{margin:0;font-size:15.5px}
+.card .meta{color:var(--soft);font-size:14px}
+.vids{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.vbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;background:var(--green);color:#fff;text-decoration:none;font-size:14.5px;font-weight:700;border-radius:4px;border:0;cursor:pointer;font-family:inherit}
+.vbtn:hover{filter:brightness(1.08)}
+.vbtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.vbtn::before{content:"";width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.vbtn[aria-expanded=true]::before{border:0;width:10px;height:10px;background:currentColor}
+.vbtn.gold{background:var(--gold);color:#0b1c3a}
+.vplay{display:block;margin-top:10px}.vplay[hidden]{display:none}
+.vplay video{width:100%;aspect-ratio:16/9;background:#000;border-radius:4px;display:block}
+.vplay a{display:inline-block;margin-top:6px;font-size:13px;color:var(--green)}
+.hero .vplay{max-width:820px}.hero .vplay a{color:#cfe8da}
+.feat{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px}
+.feat .big img{width:100%;object-fit:cover}
+.feat h3{font-size:clamp(24px,2.6vw,30px)}
+.feat p{margin:12px 0 0}
+.k4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);margin-top:16px}
+.k4 div{background:var(--bg);padding:14px 12px}
+.k4 b{display:block;font:800 clamp(22px,2.6vw,30px)/1.1 "Nanum Myeongjo",serif;color:var(--navy)}
+.k4 span{font-size:14px;color:var(--soft)}
+.steps{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.steps li b{font-weight:700}
+.steps li span:last-child{color:var(--green);font-weight:700;white-space:nowrap;text-align:right}
+.tbl{width:100%;border-collapse:collapse;font-size:15.5px}
+.tbl th{text-align:left;font-size:14px;color:var(--soft);font-weight:500;padding:10px 12px;border-bottom:2px solid var(--ink)}
+.tbl td{padding:13px 12px;border-bottom:1px solid var(--line)}
+.tbl td:first-child{font-weight:700;color:var(--green);white-space:nowrap}
+.tbl td:nth-child(2){font-weight:700}
+.note{margin-top:14px;font-size:15px;color:var(--soft)}
+.flow{margin-top:26px;padding:20px 22px;background:var(--card);border-left:4px solid var(--gold)}
+.flow h3{font-size:21px;margin-bottom:6px}.flow p{margin:0}
+.vg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.vg .card .bd{padding:12px 14px 14px}
+.vg h3{font-size:17px;font-family:"Noto Sans KR",sans-serif;font-weight:700}
+.yr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:26px;padding:20px;background:var(--deep);color:#fff}
+.yr h3{font-size:clamp(22px,2.6vw,28px);color:var(--gold)}
+.yr p{margin:8px 0 0;opacity:.9}
+.close{background:var(--navy);color:#fff}
+:root:not([data-theme=light]) .close{background:light-dark(var(--navy),#13254a)}
+.close .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.close h2{font-size:clamp(28px,3.4vw,40px)}
+.close p{margin:12px 0 0;opacity:.95}
+.close b{color:var(--gold)}
+footer{border-top:4px solid var(--gold);background:var(--deep);color:#fff;font-size:14px}
+footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;opacity:.9}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.lead,.feat,.close .wrap,.yr{grid-template-columns:minmax(0,1fr)}.months{grid-template-columns:repeat(3,minmax(0,1fr))}.mo{min-height:110px}.vg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.hero img{height:56vh}.k4{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li{grid-template-columns:minmax(0,1fr) auto}.steps li span:first-child{grid-column:1/-1;color:var(--soft);font-size:14px}
+.tbl thead{display:none}.tbl tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.tbl td{display:flow-root;border:0;padding:3px 0 3px 7.5em}.tbl td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;color:var(--soft);font-weight:400}}
+@media(prefers-reduced-motion:no-preference){.card.flash{animation:fl 1.6s ease}@keyframes fl{0%,40%{box-shadow:0 0 0 3px var(--gold)}100%{box-shadow:0 0 0 0 transparent}}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap"><span class="nm"><img src="img/logo.png" alt="제주제일고 교표"><b>38회 골프 소식</b></span><span>제주제일고등학교 38회 골프모임 · 2026 연간소식지</span></div></header>
+
+<section class="hero" id="top">
+<img src="img/hero.jpg" alt="제9회 一脈골프 정기대회, 부영CC 클럽하우스 앞에 모인 동문들">
+<div class="cap"><div class="wrap">
+<h1>한 해의 필드, <em>한 권에</em> 담다</h1>
+<p>3월 크라운CC 개막전부터 11월 송년 라운딩까지, 38회 동문이 함께한 아홉 번의 라운딩을 영상과 기록으로 돌아봅니다.</p>
+<div class="vids"><button type="button" class="vbtn gold vtog" aria-expanded="false" data-f="year" aria-controls="vp-year">연간영상 보기 · 2분 46초 · 나레이션</button></div>
+<div class="vplay" id="vp-year" hidden><video controls playsinline preload="none" poster="vid/year.jpg"></video><a href="https://drive.google.com/file/d/1PiEYjV8B4iW-o2Ls6ah3V9ZhIczkn7WN/view" target="_blank" rel="noopener">영상이 안 나오면 새 창에서 보기</a></div>
+</div></div>
+</section>
+
+<nav aria-label="꼭지 바로가기"><div class="wrap">
+<a href="#greet">여는 글</a><a href="#year">시즌 달력</a><a href="#spring">봄</a><a href="#summer">여름</a><a href="#autumn">가을</a><a href="#special">10월 특집</a><a href="#records">기록실</a><a href="#videos">영상 모음</a><a href="#end">마무리</a>
+</div></nav>
+
+<section class="band" id="greet"><div class="wrap lead">
+<div>
+<h2>2026 시즌, 아홉 번의 라운딩</h2>
+<p>올 한 해 38회 골프모임은 3월 크라운CC 개막전을 시작으로 11월 송년 라운딩까지 아홉 차례 필드에 모였습니다. 월례대회마다 많은 동문이 함께해 주셨으며, 10월에는 일맥골프회 정기대회에도 38회가 참가했습니다.</p>
+<p>라운딩마다 짧은 영상을 남겼습니다. 소식마다 달린 <b>영상보기</b> 단추를 누르면 그 자리에서 바로 재생됩니다. 그날의 필드를 함께 다시 보시길 바랍니다.</p>
+<p class="sign">2026년 12월, 제주제일고 38회 골프모임</p>
+</div>
+<div class="nums" aria-label="숫자로 보는 2026 시즌">
+<div><b>9회</b><span>라운딩</span></div>
+<div><b>112명</b><span>연 참가 인원 (게스트 포함)</span></div>
+<div><b>6곳</b><span>골프장</span></div>
+<div><b>10편</b><span>영상으로 남은 라운딩</span></div>
+</div>
+</div></section>
+
+<section class="band cal" id="year"><div class="wrap">
+<h2>2026 시즌 달력</h2>
+<p class="sub">칸을 누르면 그달 소식으로 이동합니다. 참가 인원은 행사별 명단(게스트 포함) 기준입니다.</p>
+<div class="months" id="months"></div>
+</div></section>
+
+<section class="band" id="spring"><div class="wrap">
+<div class="sec-h"><h2>봄 (3~5월)</h2><p>개막과 첫 승부</p></div>
+<div class="grid" data-s="0"></div>
+</div></section>
+
+<section class="band" id="summer" style="padding-top:0"><div class="wrap">
+<div class="sec-h"><h2>여름 (6~8월)</h2><p>땀과 우승</p></div>
+<div class="grid" data-s="1"></div>
+</div></section>
+
+<section class="band" id="autumn" style="padding-top:0"><div class="wrap">
+<div class="sec-h"><h2>가을 (9~11월)</h2><p>무르익는 승부</p></div>
+<div class="grid" data-s="2"></div>
+</div></section>
+
+<section class="band" id="special" style="background:var(--card)"><div class="wrap">
+<div class="sec-h"><h2>10월 특집 · 제9회 一脈골프 정기대회</h2><p>2026년 10월 18일(일), 부영CC에서 일맥 동문 119명이 함께했습니다.</p></div>
+<div class="feat">
+<div>
+<div class="big"><img src="img/feat.jpg" alt="정기대회 단체사진, 2026년 제9회 一脈골프 정기대회 현수막"></div>
+<div class="k4" aria-label="정기대회 숫자">
+<div><b>119명</b><span>전체 참가</span></div><div><b>16명</b><span>38회 참가</span></div><div><b>77타</b><span>38회 최고 성적</span></div><div><b>90.7타</b><span>38회 평균</span></div>
+</div>
+</div>
+<div>
+<span class="date">2026. 10. 18.(일) · 부영CC</span>
+<h3>같은 뿌리의 선후배가 모인 날</h3>
+<p>제주일고 일맥골프회 주최, 총동문회 후원으로 정기대회가 열렸습니다. 12시 개회식과 12시 15분 기념시타, 12시 20분 홀별 이동을 거쳐 12시 30분에 티업했습니다. 38회는 16명이 4개 조로 참가했습니다.</p>
+<p>38회 스코어 TOP 5는 고행선 77타, 안수환 81타, 현대훈 84타, 한재현 84타, 부상우 86타였고 대회 평균은 89.8타였습니다. 시상식 후에는 캐디백, 보스턴백, 거리측정기, 골프공 세트, 쌀, 파우치백 등이 걸린 행운권 추첨이 이어졌습니다.</p>
+<div class="vids"><button type="button" class="vbtn vtog" aria-expanded="false" data-f="oct18" aria-controls="vp-oct18b">정기대회 영상보기 · 48초</button></div>
+<div class="vplay" id="vp-oct18b" hidden><video controls playsinline preload="none" poster="vid/oct18.jpg"></video><a href="https://drive.google.com/file/d/1PK4D7NCMLNjfN3RLPjoA0AezIqi10xDk/view" target="_blank" rel="noopener">영상이 안 나오면 새 창에서 보기</a></div>
+<ul class="steps" aria-label="38회 주요 기록">
+<li><span>스코어 1위</span><b>고행선</b><span>77타 (전체 6위)</span></li>
+<li><span>신페리오 38회 1위</span><b>고행선</b><span>72.2 (전체 26위)</span></li>
+<li><span>니어리스트 3위</span><b>김영훈</b><span>2m</span></li>
+<li><span>롱기스트 5위</span><b>이경은</b><span>255m</span></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="records"><div class="wrap">
+<div class="sec-h"><h2>올해의 기록실</h2><p>월별 대표 기록 · 스코어판에서 확인된 기록 기준</p></div>
+<table class="tbl"><thead><tr><th>월</th><th>신페리오 1위</th><th>최저타·메달</th><th>그 밖의 기록</th></tr></thead><tbody id="rec"></tbody></table>
+<p class="note">* 10월은 38회 기준입니다.</p>
+<div class="flow"><h3>올해의 흐름</h3><p>월례대회 신페리오 1위는 현대훈(7·9월)과 정영성(8·11월)이 각 2회씩 차지했습니다. 스코어가 확인된 기록 중 가장 낮은 타수는 10월 정기대회의 고행선(77타)입니다. 11월 송년 라운딩에서는 이경은과 현대훈이 나란히 85타를 기록했습니다.</p></div>
+</div></section>
+
+<section class="band" id="videos" style="padding-top:0"><div class="wrap">
+<div class="sec-h"><h2>영상 모음</h2><p>연간영상은 나레이션이 있고, 월별 영상은 소리 없이 만들었습니다.</p></div>
+<div class="yr">
+<div><h3>2026 연간영상</h3><p>2분 46초 · 나레이션 · 아홉 번의 라운딩을 한 편에</p><div class="vids"><button type="button" class="vbtn gold vtog" aria-expanded="false" data-f="year" aria-controls="vp-year2">연간영상 보기</button></div></div>
+<div class="vplay" id="vp-year2" hidden style="margin:0"><video controls playsinline preload="none" poster="vid/year.jpg"></video><a href="https://drive.google.com/file/d/1PiEYjV8B4iW-o2Ls6ah3V9ZhIczkn7WN/view" target="_blank" rel="noopener" style="color:#cfe8da">영상이 안 나오면 새 창에서 보기</a></div>
+</div>
+<div class="vg" id="vg"></div>
+</div></section>
+
+<section class="band close" id="end"><div class="wrap">
+<div>
+<h2>마무리하며</h2>
+<p>올해 공식 일정은 모두 마무리되었습니다. 한 해 동안 함께해 주신 모든 동문께 감사드립니다. 12월, 1월, 2월은 번개 모임으로 진행하며 성사 시 단톡방에 공지하겠습니다.</p>
+<p>3개월 동안 열심히 연습하시고, 내년 3월에 필드에서 뵙겠습니다. <b>다시 만날 3월을 기다립니다.</b></p>
+</div>
+<img src="img/end.jpg" alt="38회 동문 단체사진">
+</div></section>
+
+<footer><div class="wrap"><span>발행 제주제일고등학교 38회 골프모임 · 2026년 12월</span><span>2026 시즌을 함께한 38회</span></div></footer>
+
+<script>
+{
+const D=id=>"https://drive.google.com/file/d/"+id+"/view";
+const E=[
+{m:3,d:"3. 14.(토)",p:"크라운CC",n:"8명",t:"시즌 개막전",f:"mar14",len:"23초",id:"15HUDAamHCE-SBHdxjR1otffJBl_lLI09",x:"새 시즌의 문을 여는 개막전이 크라운CC에서 열렸습니다. 두 개 조 여덟 명이 첫 티샷을 나누고, 라운딩 후 뒤풀이로 한 해의 출발을 함께했습니다."},
+{m:4,d:"4. 11.(토)",p:"라헨느리조트",n:"12명",t:"월례대회",f:"apr11",len:"30초",id:"1gHyYY44E0jlDGLgKjzlDBoislz8ON8hM",x:"라헨느리조트에서 안수환이 우승과 메달리스트를 차지했습니다. 준우승 김형욱, 롱기스트 이경은(245m), 니어리스트 김영석(5m)이 뒤를 이었습니다."},
+{m:5,d:"5. 10.(일)",p:"한라산CC",n:"12명",t:"월례대회",f:"may10",len:"33초",id:"17laNsgrgvo_8EJQh-FIpDA7rF0nObVPK",x:"오전 7시 30분 티업으로 열린 대회에서 한재현이 신페리오 1등(70.8)과 최저타(84타)를 차지했습니다. 김민호는 샷이글로 화제를 모았습니다."},
+{m:6,d:"6. 13.(토)",p:"크라운CC",n:"12명",t:"월례대회",f:"jun13",len:"23초",id:"1crn-jY-Sql5nTuzJJK9uDmHJwSm6Y7Ho",x:"김영훈이 신페리오 우승(72)을 차지했습니다. 이경은이 84타로 금메달, 고행선이 86타로 은메달을 받았습니다."},
+{m:7,d:"7. 12.(일)",p:"더 시에나CC",n:"16명",t:"월례대회",f:"jul12",len:"20초",id:"1HsyWRnD45AEbWA0PYlJv_IU4aNKKAil9",x:"네 개 조 열여섯 명이 더 시에나CC에서 라운딩했습니다. 현대훈이 신페리오 1등(70.4), 한재현이 금메달(85타)을 차지했습니다."},
+{m:8,d:"8. 9.(일)",p:"오라CC",n:"16명",t:"월례대회",f:"aug9",len:"22초",id:"1elxkwbgemHjQdMjNlQF-fZ2H94RNIhCa",x:"정영성이 신페리오 1등(72.4), 현대훈이 최저타(82타)를 기록했습니다. 강재호는 롱기(275m)와 니어(4m)를 함께 받았습니다."},
+{m:9,d:"9. 12.(토)",p:"한라산CC",n:"8명",t:"월례대회",f:"sep12",len:"26초",id:"1ZrAbYwhDmGEIGnADYbp-WFKN4YfGnrXM",x:"현대훈이 신페리오 1등(70.6)과 금메달(79타)을 차지했습니다. 김영훈은 이글 직전까지 가는 아쉬운 장면을 남겼습니다."},
+{m:10,d:"10. 18.(일)",p:"부영CC",n:"38회 16명",t:"제9회 一脈골프 정기대회",f:"oct18",len:"48초",id:"1PK4D7NCMLNjfN3RLPjoA0AezIqi10xDk",sp:1,x:"전체 119명이 참가한 정기대회에서 38회는 16명이 함께했습니다. 고행선이 38회 최고 성적(77타)을 기록했습니다."},
+{m:11,d:"11. 14.(토)",p:"크라운CC",n:"12명",t:"송년 월례대회",f:"nov14",len:"35초",id:"19RwjAUA50TmlEB07VGib8-mFZ8jcbpGT",x:"비 예보 속에서도 정상 진행되었습니다. 이경은이 금메달(85타), 정영성이 신페리오 우승(76)을 차지했습니다."}
+];
+const R=[["3월","-","-","개막전"],["4월","안수환 (우승)","안수환 (메달리스트)","롱기 이경은 245m"],["5월","한재현 70.8","한재현 84타","샷이글 김민호"],["6월","김영훈 72","이경은 84타","다파 김영훈 9개"],["7월","현대훈 70.4","한재현 85타","-"],["8월","정영성 72.4","현대훈 82타","롱기·니어 강재호"],["9월","현대훈 70.6","현대훈 79타","다파 현대훈 11개"],["10월*","고행선 72.2","고행선 77타","38회 기준"],["11월","정영성 76","이경은 85타","니어 고건"]];
+const H=["월","신페리오 1위","최저타·메달","그 밖의 기록"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const player=(f,id,key)=>`<div class="vplay" id="vp-${key}" hidden><video controls playsinline preload="none" poster="vid/${f}.jpg"></video><a href="${D(id)}" target="_blank" rel="noopener">영상이 안 나오면 새 창에서 보기</a></div>`;
+const btn=(e,key,label)=>`<button type="button" class="vbtn vtog" aria-expanded="false" data-f="${e.f}" aria-controls="vp-${key}">${label}</button>`;
+for(const g of document.querySelectorAll(".grid[data-s]")){const s=+g.dataset.s;g.innerHTML=E.slice(s*3,s*3+3).map(e=>`<article class="card" id="m${e.m}"><div class="ph"><img loading="lazy" src="img/${e.f}.jpg" alt="${e.m}월 ${esc(e.t)} 사진"></div><div class="bd"><span class="date">${e.m}월 · ${esc(e.d)}</span><h3>${esc(e.t)}</h3><span class="meta">${esc(e.p)} · ${esc(e.n)}</span><p>${esc(e.x)}${e.sp?' <a href="#special"><b>10월 특집 보기 →</b></a>':''}</p><div class="vids">${btn(e,e.f,"영상보기 · "+e.len)}</div>${player(e.f,e.id,e.f)}</div></article>`).join("")}
+document.getElementById("months").innerHTML=E.map(e=>`<button type="button" class="mo${e.sp?" sp":""}" data-m="${e.m}"><h4>${e.m}월</h4><span class="d">${esc(e.d)}</span><span class="p">${esc(e.p)}</span><small>${esc(e.n)}${e.sp?" · 정기대회":""}</small></button>`).join("");
+document.getElementById("months").addEventListener("click",ev=>{const b=ev.target.closest(".mo");if(!b)return;const el=document.getElementById("m"+b.dataset.m);el.scrollIntoView({behavior:"smooth",block:"start"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")});
+document.getElementById("rec").innerHTML=R.map(r=>"<tr>"+r.map((c,i)=>`<td data-l="${H[i]}">${esc(c)}</td>`).join("")+"</tr>").join("");
+document.getElementById("vg").innerHTML=E.map(e=>`<article class="card"><div class="ph"><img loading="lazy" src="vid/${e.f}.jpg" alt="${e.m}월 영상 첫 장면"></div><div class="bd"><h3>${e.m}월 ${esc(e.t)}</h3><div class="vids" style="padding-top:2px">${btn(e,e.f+"-g","영상보기 · "+e.len)}</div>${player(e.f,e.id,e.f+"-g")}</div></article>`).join("");
+document.addEventListener("click",ev=>{const b=ev.target.closest(".vtog");if(!b)return;const p=document.getElementById(b.getAttribute("aria-controls"));const v=p.querySelector("video");const open=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",open);p.hidden=!open;if(open){for(const o of document.querySelectorAll(".vplay video"))if(o!==v)o.pause();if(!v.src)v.src="vid/"+b.dataset.f+".mp4";v.play().catch(()=>{})}else v.pause()});
+}
+</script>
+</body>
+</html>
