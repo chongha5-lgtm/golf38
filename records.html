@@ -10,13 +10,13 @@
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE 동문 회보의 기록실 부록, 단정하고 읽기 쉽게 (소식지와 같은 짜임)
    IDEA 클럽하우스에 붙은 스코어보드와 개인 스코어카드
    PICTURE 고른 회원의 월별 타수 그래프 + 홀 결과 막대
    COLOUR 흰 바탕, 남색 #0b1c3a, 필드 초록 #1f7a4d, 금색 #c9a24a
-   TYPE Nanum Myeongjo 800 제목 + Noto Sans KR 본문 */
+   TYPE Noto Sans KR (제목·본문 모두 고딕) */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1120);--ink:light-dark(#141a26,#e9eef8);--soft:light-dark(#5a6475,#a7b2c6);--line:light-dark(#dfe4ee,#222c42);--card:light-dark(#f4f6f8,#121a2d);--navy:light-dark(#0b1c3a,#7fa2e6);--deep:light-dark(#0b1c3a,#0c1730);--green:light-dark(#1f7a4d,#5fcf93);--gold:#c9a24a;--red:light-dark(#b8452f,#f08a72)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -24,7 +24,7 @@ html{scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-h1,h2,h3{font-family:"Nanum Myeongjo",serif;font-weight:800;line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:"Noto Sans KR",sans-serif;font-weight:800;line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}
 .band{padding-top:clamp(30px,4vw,56px);padding-bottom:clamp(30px,4vw,56px)}
 .note{font-size:14px;color:var(--soft);margin:10px 0 0}
 .scroll{overflow-x:auto}
@@ -38,7 +38,7 @@ h1,h2,h3{font-family:"Nanum Myeongjo",serif;font-weight:800;line-height:1.15;let
 .mast .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;padding-top:12px;padding-bottom:10px}
 .mast .nm{display:flex;align-items:center;gap:12px;text-decoration:none}
 .mast img{width:36px}
-.mast b{font-family:"Nanum Myeongjo",serif;font-size:24px}
+.mast b{font-family:"Noto Sans KR",sans-serif;font-size:24px}
 .mast span{font-size:14px;opacity:.85}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
@@ -62,7 +62,7 @@ nav a.home{color:var(--green);font-weight:700}
 .chip:hover{background:rgba(255,255,255,.16)}
 .chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .chip[aria-pressed=true]{background:var(--gold);color:#0b1c3a;border-color:var(--gold);font-weight:700}
-.chip[hidden]{display:none}
+.chip[hidden]{display:none}.chip.more{margin-top:12px;background:transparent;border-style:dashed;font-weight:700}
 </style>
 <section class="band pick"><div class="wrap">
 <h1>내 기록 찾기</h1>
@@ -76,7 +76,7 @@ nav a.home{color:var(--green);font-weight:700}
 .me .sub{color:var(--soft);margin:6px 0 22px}
 .tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
 .tiles div{background:var(--bg);padding:14px 14px 12px}
-.tiles b{display:block;font:800 clamp(26px,3vw,36px)/1.1 "Nanum Myeongjo",serif;color:var(--navy);white-space:nowrap}
+.tiles b{display:block;font:800 clamp(26px,3vw,36px)/1.1 "Noto Sans KR",sans-serif;color:var(--navy);white-space:nowrap}
 .tiles span{font-size:14px;color:var(--soft)}
 .tiles em{display:block;font-style:normal;font-size:13px;color:var(--green);font-weight:700}
 .duo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px;margin-top:26px}
@@ -161,7 +161,7 @@ nav a.home{color:var(--green);font-weight:700}
 .tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .cstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);margin-bottom:20px}
 .cstats div{background:var(--bg);padding:14px}
-.cstats b{display:block;font:800 clamp(22px,2.6vw,30px)/1.15 "Nanum Myeongjo",serif;color:var(--navy)}
+.cstats b{display:block;font:800 clamp(22px,2.6vw,30px)/1.15 "Noto Sans KR",sans-serif;color:var(--navy)}
 .cstats span{font-size:14px;color:var(--soft)}
 .hb{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14.5px;padding:3px 0}
 .hb .t{height:14px;background:var(--line);border-radius:3px;position:relative}
@@ -348,14 +348,20 @@ const S={};for(const n of names)S[n]=stat(n);
 const COURSES=[...new Set(EV.map(e=>e.c))];
 let cur=names[0],curC=0;
 
-/* chips */
-const chips=document.getElementById("chips");
+/* chips: 참가 횟수 많은 순 위 8명만 먼저 보이고 "전체 보기"를 누르면 모두 펼쳐집니다. 이름 검색은 항상 전체에서 찾습니다. */
+const chips=document.getElementById("chips"),TOP=8;let open=false;
 chips.innerHTML=names.map((n,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="false">${esc(n)}<small>${P[n].length}</small></button>`).join("");
+const more=document.createElement("button");more.type="button";more.className="chip more";more.setAttribute("aria-expanded","false");chips.after(more);
+const qi=document.getElementById("q");
+function layout(){const q=qi.value.trim();for(const b of chips.children)b.hidden=q?!names[+b.dataset.i].includes(q):(!open&&+b.dataset.i>=TOP);
+ more.hidden=!!q||names.length<=TOP;more.textContent=open?"접기 ▴":"전체 보기 ("+names.length+"명) ▾";more.setAttribute("aria-expanded",String(open))}
+more.addEventListener("click",()=>{open=!open;layout()});
 chips.addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;go(+b.dataset.i,true)});
-document.getElementById("q").addEventListener("input",ev=>{const q=ev.target.value.trim();for(const b of chips.children)b.hidden=q&&!names[+b.dataset.i].includes(q)});
-document.getElementById("q").addEventListener("keydown",ev=>{if(ev.key!=="Enter")return;const b=[...chips.children].find(x=>!x.hidden);if(b)go(+b.dataset.i,true)});
+qi.addEventListener("input",layout);
+qi.addEventListener("keydown",ev=>{if(ev.key!=="Enter")return;const b=[...chips.children].find(x=>!x.hidden);if(b)go(+b.dataset.i,true)});
+layout();
 
-function go(i,scroll){cur=names[i];try{history.replaceState(null,"","#p"+i)}catch(e){}for(const b of chips.children)b.setAttribute("aria-pressed",+b.dataset.i===i);renderP();if(scroll)document.getElementById("me").scrollIntoView({behavior:"smooth"})}
+function go(i,scroll){if(i>=TOP&&!open){open=true;layout()}cur=names[i];try{history.replaceState(null,"","#p"+i)}catch(e){}for(const b of chips.children)b.setAttribute("aria-pressed",+b.dataset.i===i);renderP();if(scroll)document.getElementById("me").scrollIntoView({behavior:"smooth"})}
 
 const COL={b:"#c9a24a",p:"var(--green)",bo:"var(--navy)",db:"#8a94a6",x:"var(--red)"};
 function renderP(){const n=cur,s=S[n],L=s.L;
