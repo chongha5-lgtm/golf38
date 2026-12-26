@@ -55,7 +55,7 @@ nav a.home{color:var(--green);font-weight:700}
 .pick p{margin:8px 0 18px;opacity:.88;max-width:42em}
 .srch{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .srch input{flex:1 1 220px;max-width:360px;min-height:48px;border-radius:6px;border:2px solid transparent;padding:0 14px;font:16px "Noto Sans KR",sans-serif;background:#fff;color:#141a26}
-.srch input:focus{outline:none;border-color:var(--gold)}
+.srch input:focus{outline:none;border-color:var(--gold)}.srch button{min-height:48px;padding:0 24px;border:0;border-radius:6px;background:var(--gold);color:#141a26;font:700 16px "Noto Sans KR",sans-serif;cursor:pointer}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.07);color:#fff;font:500 15.5px "Noto Sans KR",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .chip small{font-size:12.5px;opacity:.7}
@@ -67,7 +67,8 @@ nav a.home{color:var(--green);font-weight:700}
 <section class="band pick"><div class="wrap">
 <h1>내 기록 찾기</h1>
 <p>이름을 누르면 2026 시즌 타수와 신페리오, 버디·파 기록, 골프장별 기록이 한 화면에 나옵니다. 이름 옆 숫자는 기록이 남은 라운드 수입니다.</p>
-<div class="srch"><input id="q" type="search" placeholder="이름 검색 (예: 이경은)" aria-label="이름 검색" autocomplete="off"></div>
+<div class="srch"><input id="q" type="search" placeholder="내 이름을 입력하세요" aria-label="이름 검색" autocomplete="off"><button type="button" id="qb">조회</button></div>
+<p id="qm" role="status" style="margin:0 0 12px;color:#ffd9a0;font-size:15px;min-height:1.4em"></p>
 <div class="chips" id="chips"></div>
 </div></section>
 
@@ -348,20 +349,22 @@ const S={};for(const n of names)S[n]=stat(n);
 const COURSES=[...new Set(EV.map(e=>e.c))];
 let cur=names[0],curC=0;
 
-/* chips: 참가 횟수 많은 순 위 8명만 먼저 보이고 "전체 보기"를 누르면 모두 펼쳐집니다. 이름 검색은 항상 전체에서 찾습니다. */
-const chips=document.getElementById("chips"),TOP=8;let open=false;
+/* chips: 참가 횟수 많은 순 위 8명만 보입니다. 나머지는 위의 칸에 내 이름을 입력해서 찾습니다. */
+const chips=document.getElementById("chips"),TOP=8;
 chips.innerHTML=names.map((n,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="false">${esc(n)}<small>${P[n].length}</small></button>`).join("");
-const more=document.createElement("button");more.type="button";more.className="chip more";more.setAttribute("aria-expanded","false");chips.after(more);
 const qi=document.getElementById("q");
-function layout(){const q=qi.value.trim();for(const b of chips.children)b.hidden=q?!names[+b.dataset.i].includes(q):(!open&&+b.dataset.i>=TOP);
- more.hidden=!!q||names.length<=TOP;more.textContent=open?"접기 ▴":"전체 보기 ("+names.length+"명) ▾";more.setAttribute("aria-expanded",String(open))}
-more.addEventListener("click",()=>{open=!open;layout()});
+function layout(){const q=qi.value.trim();for(const b of chips.children)b.hidden=q?!names[+b.dataset.i].includes(q):+b.dataset.i>=TOP}
 chips.addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;go(+b.dataset.i,true)});
-qi.addEventListener("input",layout);
-qi.addEventListener("keydown",ev=>{if(ev.key!=="Enter")return;const b=[...chips.children].find(x=>!x.hidden);if(b)go(+b.dataset.i,true)});
+qi.addEventListener("input",()=>{document.getElementById("qm").textContent="";layout()});
+const qm=document.getElementById("qm");
+function lookup(){const q=qi.value.trim();qm.textContent="";if(!q){qm.textContent="이름을 입력해 주세요.";return}
+ let i=names.indexOf(q);if(i<0){const m=names.map((n,k)=>n.includes(q)?k:-1).filter(k=>k>=0);if(m.length===1)i=m[0];else if(m.length>1){qm.textContent="비슷한 이름이 여러 명이에요. 아래에서 골라 주세요.";return}}
+ if(i<0){qm.textContent="기록이 없어요. 이름을 다시 확인해 주세요.";return}go(i,true)}
+document.getElementById("qb").addEventListener("click",lookup);
+qi.addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();lookup()}});
 layout();
 
-function go(i,scroll){if(i>=TOP&&!open){open=true;layout()}cur=names[i];try{history.replaceState(null,"","#p"+i)}catch(e){}for(const b of chips.children)b.setAttribute("aria-pressed",+b.dataset.i===i);renderP();if(scroll)document.getElementById("me").scrollIntoView({behavior:"smooth"})}
+function go(i,scroll){cur=names[i];try{history.replaceState(null,"","#p"+i)}catch(e){}for(const b of chips.children)b.setAttribute("aria-pressed",+b.dataset.i===i);renderP();if(scroll)document.getElementById("me").scrollIntoView({behavior:"smooth"})}
 
 const COL={b:"#c9a24a",p:"var(--green)",bo:"var(--navy)",db:"#8a94a6",x:"var(--red)"};
 function renderP(){const n=cur,s=S[n],L=s.L;
